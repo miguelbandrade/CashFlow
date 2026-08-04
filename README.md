@@ -20,6 +20,7 @@ Among the NuGet packages used, **AutoMapper** is responsible for mapping between
 ![badge-visual-studio]
 ![badge-mysql]
 ![badge-swagger]
+![badge-docker]
 
 ## Getting Started
 
@@ -27,9 +28,10 @@ To get a working local copy, follow these steps.
 
 ### Requirements
 
-* Visual Studio 2022+ version or Visual Studio Code
-* Windows 10+ or Linux/MacOS with [.NET SDK][dot-net-sdk] installed
-* MySql Server
+Choose one of the following options:
+
+* [Docker][docker] with Docker Compose; or
+* Visual Studio 2022+ or Visual Studio Code, [.NET 8 SDK][dot-net-sdk], and MySQL Server.
 
 ### How to install
 
@@ -38,13 +40,61 @@ To get a working local copy, follow these steps.
     git clone https://github.com/miguelbandrade/CashFlow.git
     ```
 
-2. Fill the file information `appsettings.Development.json`.
-3. Run the API and enjoy your tests :)
+2. Enter the project directory:
+    ```sh
+    cd CashFlow
+    ```
+
+#### Using Docker
+
+1. Build and start the API and MySQL containers:
+    ```sh
+    docker compose up --build
+    ```
+
+2. In another terminal, find the API address:
+    ```sh
+    docker compose port cashflow.api 8080
+    ```
+
+3. Open `http://localhost:<port>/swagger`, replacing `<port>` with the port shown by the previous command.
+
+To stop the containers, run `docker compose down`. The database is kept in the `mysql-data` volume; use `docker compose down -v` when you also want to delete its data.
+
+#### Without Docker
+
+1. Configure the connection string and JWT settings in `src/CashFlow.API/appsettings.Development.json`.
+
+2. Run the API:
+    ```sh
+    dotnet run --project src/CashFlow.API
+    ```
+
+3. Open `http://localhost:5270/swagger`.
+
+### Authentication
+
+Most API endpoints are protected by JWT authentication. Use the default administrator account to log in:
+
+- **Email:** `admin`
+- **Password:** `admin`
+
+Send these credentials to `POST /api/Login`:
+
+```json
+{
+  "email": "admin",
+  "password": "admin"
+}
+```
+
+Copy the token returned in the response and, in Swagger, select **Authorize** and enter `Bearer <token>` to access the protected endpoints.
 
 
 
 <!-- Links -->
 [dot-net-sdk]: https://dotnet.microsoft.com/en-us/download/dotnet/8.0
+[docker]: https://docs.docker.com/get-started/get-docker/
 
 <!-- Badges -->
 [badge-dot-net]: https://img.shields.io/badge/.NET-512BD4?logo=dotnet&logoColor=fff&style=for-the-badge
@@ -52,6 +102,7 @@ To get a working local copy, follow these steps.
 [badge-visual-studio]: https://img.shields.io/badge/Visual%20Studio-5C2D91?logo=visualstudio&logoColor=fff&style=for-the-badge
 [badge-mysql]: https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=fff&style=for-the-badge
 [badge-swagger]: https://img.shields.io/badge/Swagger-85EA2D?logo=swagger&logoColor=000&style=for-the-badge
+[badge-docker]: https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=fff&style=for-the-badge
 
 ### Extra
 This project was developed through C# RocketSeat Course.

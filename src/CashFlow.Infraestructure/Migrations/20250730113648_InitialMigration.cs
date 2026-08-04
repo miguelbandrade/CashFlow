@@ -37,6 +37,19 @@ namespace CashFlow.Infraestructure.Migrations
                 })
                 .Annotation("MySql:CharSet", "utf8mb4");
 
+            migrationBuilder.InsertData(
+                table: "Users",
+                columns: new[] { "name", "email", "password", "userIdentifier", "role" },
+                columnTypes: new[] { "longtext", "longtext", "longtext", "char(36)", "longtext" },
+                values: new object[]
+                {
+                    "Admin",
+                    "admin",
+                    "$2a$11$F6SrRrAR.K5a6ANy0s.HlOKm.xUG/yMwI98Rq19FbXUXwvHBZsMXO",
+                    new Guid(),
+                    "administrator"
+                });
+
             migrationBuilder.CreateTable(
                 name: "Expenses",
                 columns: table => new

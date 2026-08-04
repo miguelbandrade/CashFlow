@@ -1,0 +1,28 @@
+services:
+  cashflow.api:
+    image: ${DOCKER_REGISTRY-}cashflowapi
+    build:
+      context: .
+      dockerfile: src/CashFlow.API/Dockerfile
+    depends_on:
+      main-db:
+        condition: service_healthy
+  main-db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_DATABASE: cashflowdb
+      MYSQL_ROOT_PASSWORD: admin
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  mysql-data:
