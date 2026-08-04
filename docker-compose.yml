@@ -4,6 +4,15 @@ services:
     build:
       context: .
       dockerfile: src/CashFlow.API/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ConnectionStrings__Connection=Server=main-db;Port=3306;Database=cashflowdb;Uid=root;Pwd=admin
+    ports:
+      - "8080"
+    volumes:
+      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+      - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
     depends_on:
       main-db:
         condition: service_healthy
